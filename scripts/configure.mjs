@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import process from "node:process";
 if (fs.existsSync(".env")) process.loadEnvFile(".env");
+process.loadEnvFile("frontend/.env.production");
 const env = process.env;
 const secrets = [
   "MAILBOX_TOKEN_SECRET",
@@ -16,7 +17,14 @@ const secrets = [
   "MAILCHANNELS_API_KEY",
   "ADMIN_EMAILS",
 ];
-const optional = ["TURNSTILE_KEY", "SHOW_AFF", "SEND_CHANNEL", "SENDER_EMAIL"];
+const optional = [
+  "TURNSTILE_KEY",
+  "SHOW_AFF",
+  "SEND_CHANNEL",
+  "SENDER_EMAIL",
+  "VITE_UMAMI_SCRIPT",
+  "VITE_UMAMI_WEBSITE_ID",
+];
 const numbers = {
   API_RATE_LIMIT_PER_MINUTE: 30,
   API_DAILY_LIMIT: 1000,

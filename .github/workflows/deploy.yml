@@ -81,6 +81,8 @@ jobs:
           PASSWORD: ${{ secrets.PASSWORD }}
           API_RATE_LIMIT_PER_MINUTE: ${{ secrets.API_RATE_LIMIT_PER_MINUTE }}
           SHOW_AFF: ${{ secrets.SHOW_AFF }}
+          VITE_UMAMI_SCRIPT: ${{ secrets.VITE_UMAMI_SCRIPT }}
+          VITE_UMAMI_WEBSITE_ID: ${{ secrets.VITE_UMAMI_WEBSITE_ID }}
           ENABLE_OPENAPI: ${{ secrets.ENABLE_OPENAPI }}
           SEND_CHANNEL: ${{ secrets.SEND_CHANNEL }}
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
