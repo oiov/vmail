@@ -58,6 +58,7 @@ Vmail 是一个业余时间维护的开源项目。如果你愿意支持这个�
 | 支持方 | 说明 |
 |--------|------|
 | [<img src="https://github.com/user-attachments/assets/b338bfca-71ed-447a-bde5-18e5677cb8dc" alt="nbility" width="220" />](https://nbility.ai/auth/register?aff=Dptp&utm_source=github&utm_campaign=horizon) |  Nbility AI Gateway：满血、稳定、不掺水，以更低成本使用全球 AI 大模型，兼容协议支持 GPT、Claude、Gemini、Grok 等领先模型，通过[此专属链接](https://nbility.ai/auth/register?aff=Dptp&utm_source=github&utm_campaign=horizon)注册即可开始使用。 |
+| [<img src="https://github.com/user-attachments/assets/9d87fe27-bd19-4956-bb0f-9ab446ebcd8e" alt="CCMaxAI" width="50"/>](https://shop.ccmax.dev&utm_source=github&utm_campaign=horizon) | [CCMax AI 订阅小铺](https://arcmd.wl.do&utm_source=github&utm_campaign=horizon)，主营ChatGPT、Claude、Gemini、Grok、Muse各类订阅号、成品号 |
 
 ## 👋 自部署教程
 
