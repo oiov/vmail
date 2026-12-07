@@ -44,8 +44,11 @@ import { MailDetail } from "./MailDetail.tsx";
 import { CountdownTimer } from "../components/CountdownTimer.tsx";
 // feat: 导入发件弹窗
 import { useSenderModal } from "../components/sender.tsx";
+import { HomeSeoSection } from "../components/HomeSeoSection.tsx";
+import { trackEvent } from "../lib/analytics.ts";
+import { SEO_LOCALES, type SeoLocaleConfig } from "../../../shared/seo";
 
-export function Home() {
+export function Home({ locale = SEO_LOCALES[0] }: { locale?: SeoLocaleConfig }) {
   const config = useConfig();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -77,13 +80,7 @@ export function Home() {
     config.emailDomain[0],
   ); // feat: 新增状态，用于存储当前选中的域名
   const [showEmailModal, setShowEmailModal] = useState(false); // feat: 新增状态，用于控制邮件详情模态框的显示
-  const [showPromoModal, setShowPromoModal] = useState(() => {
-    // 如果未启用推广，不弹出
-    if (!config.showAff) return false;
-    // 检查是否已经显示过弹框（使用 localStorage）
-    const hasShown = localStorage.getItem("nbility_promo_shown");
-    return !hasShown; // 如果没显示过，则自动弹出
-  });
+  const [showPromoModal, setShowPromoModal] = useState(false);
 
   // feat: 初始化密码模态框
   const { PasswordModal, setShowPasswordModal } = usePasswordModal();
@@ -210,13 +207,6 @@ export function Home() {
     [t],
   );
 
-  // feat: 当弹框关闭时，记录到 localStorage
-  useEffect(() => {
-    if (!showPromoModal) {
-      localStorage.setItem("nbility_promo_shown", "true");
-    }
-  }, [showPromoModal]);
-
   // feat(fix): 使用useEffect来检测新邮件、显示密码通知，并控制”查看密码”按钮的可见性
   const prevEmailsLength = useRef(emails.length);
   useEffect(() => {
@@ -224,6 +214,7 @@ export function Home() {
     // 这修复了从其他页面导航回来时，因组件重新挂载导致状态重置、图标不显示的问题。
     if (emails.length > 0 && !hasReceivedEmail) {
       setHasReceivedEmail(true);
+      trackEvent("email_received", { count: emails.length, locale: locale.i18nCode });
     }
 
     // 当用户停止使用邮箱时（地址被清除），重置状态并关闭通知
@@ -243,7 +234,7 @@ export function Home() {
     prevEmailsLength.current = emails.length;
     // }, [emails, address, hasReceivedEmail]); // 依赖项包含 emails, address 和 hasReceivedEmail 以响应所有相关变化
     // feat: 添加 expiryTimestamp 到依赖项
-  }, [emails, address, hasReceivedEmail, expiryTimestamp]);
+  }, [emails, address, hasReceivedEmail, expiryTimestamp, locale.i18nCode]);
 
   // 创建新邮箱地址的处理函数
   const handleCreateAddress = async () => {
@@ -274,6 +265,7 @@ export function Home() {
       setMailboxToken(authorization.mailboxToken || "");
       setExpiryTimestamp(expires); // 更新状态
       setHasReceivedEmail(false); // 重置接收邮件状态
+      trackEvent("mailbox_created", { domain: selectedDomain, locale: locale.i18nCode });
       toast.success(t("Email created successfully")); // feat: 使用全局 toast 提示
     } catch (error) {
       toast.error(t("Failed to verify captcha"));
@@ -373,6 +365,7 @@ export function Home() {
       setMailboxToken(data.mailboxToken || "");
       setExpiryTimestamp(expires); // 更新状态
       setShowPasswordModal(false); // 关闭模态框
+      trackEvent("mailbox_recovered", { locale: locale.i18nCode });
       toast.success(t("Login successful"));
     } catch (error: any) {
       // fix: 使用 i18n 翻译错误信息
@@ -400,6 +393,7 @@ export function Home() {
   };
 
   return (
+    <>
     <div className="home-workspace">
       <PasswordModal onLogin={handleLogin} isLoggingIn={isLoggingIn} />
       <SenderModal />
@@ -499,6 +493,7 @@ export function Home() {
                 href="https://nbility.ai/auth/register?aff=Dptp"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("promo_clicked", { partner: "nbility" })}
                 className="block w-full text-center rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 font-bold text-white shadow-lg shadow-cyan-500/50 hover:shadow-cyan-500/70 hover:scale-[1.02] transition-all duration-200">
                 🚀 立即注册领取免费额度
               </a>
@@ -515,10 +510,13 @@ export function Home() {
           <h1 className="text-gray-50 text-xl font-bold mb-3 group-hover:text-cyan-500 duration-500">
             {t("Virtual Temporary Email")}
           </h1>
-          {config.showAff && (
+          {config.showAff && locale.i18nCode.startsWith("zh") && (
             <button
               type="button"
-              onClick={() => setShowPromoModal(true)}
+              onClick={() => {
+                trackEvent("promo_opened", { partner: "nbility" });
+                setShowPromoModal(true);
+              }}
               className="mb-6 text-left text-sm text-cyan-400 hover:text-cyan-300 transition-colors underline underline-offset-4 decoration-cyan-500/60">
               Vmail & Nbility 联动注册送 Claude Code、Codex 免费额度
             </button>
@@ -557,7 +555,13 @@ export function Home() {
             </div>
             <div className="flex items-center text-zinc-100 bg-white/10 backdrop-blur-xl shadow-inner px-4 py-4 rounded-md w-full">
               <span className="truncate">{address}</span>
-              <CopyButton text={address} className="p-1 rounded-md ml-auto" />
+              <CopyButton
+                text={address}
+                className="p-1 rounded-md ml-auto"
+                onCopy={() =>
+                  trackEvent("mailbox_copied", { locale: locale.i18nCode })
+                }
+              />
             </div>
             {/* 修改：将 onExtend 更改为 onReset 并传递 handleResetExpiry */}
             {expiryTimestamp && (
@@ -649,5 +653,7 @@ export function Home() {
       </div>
       <div className="home-statistics"><SiteStats /></div>
     </div>
+    <HomeSeoSection locale={locale} />
+    </>
   );
 }

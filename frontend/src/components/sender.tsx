@@ -14,6 +14,7 @@ import Close from "./icons/Close";
 import SendIcon from "./icons/SendIcon";
 import toast from "react-hot-toast";
 import { useConfig } from "../hooks/useConfig";
+import { trackEvent } from "../lib/analytics";
 
 export default function SenderModal({
   senderEmail,
@@ -91,6 +92,7 @@ export default function SenderModal({
 
       form.reset();
       setShowSenderModal(false);
+      trackEvent("email_sent", { channel: config.sendChannel || "default" });
       toast.success(t("Message sent"), {
         style: {
           borderRadius: "8px",

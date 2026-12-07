@@ -1,7 +1,13 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import axios from "axios";
 import { useEffect, useState, lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
 import { Home } from "./pages/Home.tsx";
 const DashboardLayout = lazy(() =>
   import("./dashboard/DashboardLayout").then((m) => ({
@@ -48,32 +54,58 @@ const Admin = lazy(() =>
   import("./pages/Admin").then((m) => ({ default: m.Admin })),
 );
 import { ApiDocs } from "./pages/ApiDocs.tsx";
-// MailDetail 组件不再作为独立页面，因此移除其路由
-// import { MailDetail } from './pages/MailDetail.tsx';
-// import { About } from './pages/About.tsx';  // 移除
-// import { Privacy } from './pages/Privacy.tsx'; // 移除
-// import { Terms } from './pages/Terms.tsx'; // 移除
+import { About } from "./pages/About.tsx";
+import { Privacy } from "./pages/Privacy.tsx";
+import { Terms } from "./pages/Terms.tsx";
+import { StaticPageShell } from "./pages/StaticPageShell.tsx";
+import { FeatureLanding } from "./pages/FeatureLanding.tsx";
+import { NotFound } from "./pages/NotFound.tsx";
 import { ConfigContext, AppConfig } from "./hooks/useConfig.ts";
 import { getUnlockStatus, unlockSite } from "./services/api.ts";
 import { SiteUnlock } from "./components/SiteUnlock.tsx";
 import { Layout } from "./Layout.tsx";
+import { FEATURE_LANDINGS, SEO_LOCALES } from "../../shared/seo";
+import { useSeoHead } from "./hooks/useSeoHead.ts";
+
+declare global {
+  interface Window {
+    __VMAIL_CONFIG__?: AppConfig;
+  }
+}
 
 // 创建一个新的 QueryClient 实例，用于TanStack Query的数据缓存和管理
 const queryClient = new QueryClient();
 
+function RouteHeadSync() {
+  const { pathname } = useLocation();
+  useSeoHead(pathname);
+  return null;
+}
+
 function App() {
   // AppConfig 状态，可以为 AppConfig 类型或 null
-  const [config, setConfig] = useState<AppConfig | null>(null);
-  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [config, setConfig] = useState<AppConfig | null>(() =>
+    typeof window !== "undefined" && window.__VMAIL_CONFIG__
+      ? window.__VMAIL_CONFIG__
+      : null,
+  );
+  const [isUnlocked, setIsUnlocked] = useState(() =>
+    typeof window !== "undefined" && window.__VMAIL_CONFIG__
+      ? !window.__VMAIL_CONFIG__.sitePasswordEnabled
+      : false,
+  );
   const [unlockError, setUnlockError] = useState<string | null>(null);
   const [isUnlocking, setIsUnlocking] = useState(false);
 
   useEffect(() => {
+    if (config) {
+      return;
+    }
     // 组件挂载后，从后端 /config 接口获取前端配置
     axios.get<AppConfig>("/config").then((res) => {
       setConfig(res.data);
     });
-  }, []); // 空依赖数组确保此 effect 只运行一次
+  }, [config]);
 
   useEffect(() => {
     if (!config) {
@@ -152,6 +184,7 @@ function App() {
       {/* 使用 QueryClientProvider 为应用提供 React Query 功能 */}
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
+          <RouteHeadSync />
           <Suspense
             fallback={
               <div className="min-h-screen bg-[#1d2120] p-10 text-zinc-300">
@@ -162,13 +195,50 @@ function App() {
             <Routes>
               {/* 使用 Layout 组件作为所有页面的布局框架 */}
               <Route element={<Layout />}>
-                <Route path="/" element={<Home />} />
+                {SEO_LOCALES.map((locale) => (
+                  <Route
+                    key={locale.path}
+                    path={locale.path}
+                    element={<Home locale={locale} />}
+                  />
+                ))}
+                {FEATURE_LANDINGS.map((feature) => (
+                  <Route
+                    key={feature.path}
+                    path={feature.path}
+                    element={<FeatureLanding feature={feature} />}
+                  />
+                ))}
                 <Route path="/api-docs" element={<ApiDocs />} />
+                <Route
+                  path="/about"
+                  element={
+                    <StaticPageShell title="About Vmail.dev">
+                      <About />
+                    </StaticPageShell>
+                  }
+                />
+                <Route
+                  path="/privacy"
+                  element={
+                    <StaticPageShell title="Privacy Policy">
+                      <Privacy />
+                    </StaticPageShell>
+                  }
+                />
+                <Route
+                  path="/terms"
+                  element={
+                    <StaticPageShell title="Terms of Service">
+                      <Terms />
+                    </StaticPageShell>
+                  }
+                />
                 <Route
                   path="/admin"
                   element={<Navigate to="/dashboard/admin/users" replace />}
                 />
-                {/* 移除 /mails/:id, /about, /privacy, /terms 路由 */}
+                <Route path="*" element={<NotFound />} />
               </Route>
               <Route path="/dashboard" element={<DashboardLayout />}>
                 <Route index element={<OverviewPage />} />

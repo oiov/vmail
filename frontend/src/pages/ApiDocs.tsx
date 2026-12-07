@@ -5,6 +5,8 @@ import { useConfig } from "../hooks/useConfig";
 import { ApiReference } from "../components/ApiReference";
 import { CopyButton } from "../components/CopyButton";
 import { LoginDialog, useAccount } from "../components/Account";
+import { trackEvent } from "../lib/analytics";
+import { API_DOCS_META } from "../../../shared/seo";
 export function ApiDocs() {
   const config = useConfig(),
     { i18n } = useTranslation(),
@@ -15,6 +17,15 @@ export function ApiDocs() {
     'curl -X POST "' +
     window.location.origin +
     '/api/v1/mailboxes" \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{}\'';
+  const nodeSample = `const res = await fetch("${window.location.origin}/api/v1/mailboxes", {
+  method: "POST",
+  headers: {
+    Authorization: \`Bearer \${process.env.VMAIL_API_KEY}\`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ expiresIn: 3600 }),
+});
+const { data: mailbox } = await res.json();`;
   const endpoints = [
     [
       "POST",
@@ -100,10 +111,27 @@ export function ApiDocs() {
         </p>
         <div className="relative rounded-xl border border-zinc-700 bg-black/30 p-5">
           <div className="absolute right-3 top-3">
-            <CopyButton text={sample} />
+            <CopyButton
+              text={sample}
+              onCopy={() => trackEvent("api_docs_copy_code", { lang: "curl" })}
+            />
           </div>
           <pre className="overflow-x-auto pr-7 text-xs leading-7 text-cyan-100">
             <code>{sample}</code>
+          </pre>
+        </div>
+        <div className="relative rounded-xl border border-zinc-700 bg-black/30 p-5">
+          <div className="mb-2 text-xs font-medium text-zinc-400">
+            Node.js / Playwright (fetch)
+          </div>
+          <div className="absolute right-3 top-3">
+            <CopyButton
+              text={nodeSample}
+              onCopy={() => trackEvent("api_docs_copy_code", { lang: "node" })}
+            />
+          </div>
+          <pre className="overflow-x-auto pr-7 text-xs leading-7 text-cyan-100">
+            <code>{nodeSample}</code>
           </pre>
         </div>
         <div className="overflow-x-auto rounded-xl border border-zinc-700">
@@ -143,6 +171,31 @@ export function ApiDocs() {
         </div>
       </section>
       <ApiReference zh={zh} domain={config.emailDomain?.[0] || "example.com"} />
+      <section className="mt-12 rounded-xl border border-zinc-700 bg-[#1e2621] p-6">
+        <h2 className="text-xl font-semibold text-white">
+          {zh ? "常见问题与相关指南" : "API FAQ & Guides"}
+        </h2>
+        <div className="mt-4 divide-y divide-zinc-800">
+          {API_DOCS_META.faqs.map((faq) => (
+            <details key={faq.question} className="py-3" open>
+              <summary className="cursor-pointer list-none text-sm font-medium text-white">
+                {faq.question}
+              </summary>
+              <p className="mt-2 text-sm leading-6 text-zinc-400">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+        <div className="mt-5 flex flex-wrap gap-4 border-t border-zinc-800 pt-4 text-xs text-cyan-300">
+          <Link to="/email-testing-for-qa" className="hover:underline">
+            Automated Email Testing for QA & Playwright →
+          </Link>
+          <Link to="/cloudflare-temp-email" className="hover:underline">
+            Self-host Vmail on Cloudflare Workers →
+          </Link>
+        </div>
+      </section>
       <LoginDialog open={login} onClose={() => setLogin(false)} />
     </main>
   );

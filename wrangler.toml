@@ -57,6 +57,18 @@ command = "pnpm run build"
 [assets]
 binding = "ASSETS"
 directory = "frontend/build/client"
+run_worker_first = [
+  "/*",
+  "!/assets/*",
+  "!/locales/*",
+  "!/brand/*",
+  "!/favicon.ico",
+  "!/preview.png",
+  "!/vmail.png",
+  "!/vmail.svg",
+  "!/likedo.svg",
+  "!/attachready.png",
+]
 
 [[durable_objects.bindings]]
 name = "ACCESS"

@@ -23,6 +23,13 @@ import { decrypt } from './utils';
 import v1Api from './api/v1';
 import { isOpenApiEnabled, requireOpenApi } from './openapi';
 import {
+  createRobotsResponse,
+  createSeoHtmlResponse,
+  createSitemapResponse,
+  getCanonicalRedirectUrl,
+  type PublicAppConfig,
+} from './seo';
+import {
   buildCloudflareMimeMessage,
   buildMailChannelsPayload,
   buildResendPayload,
@@ -114,7 +121,12 @@ function isSiteUnlocked(request: Request, env: Env): boolean {
 }
 
 function shouldBypassSiteGate(pathname: string): boolean {
-  if (pathname === '/' || pathname === '/index.html') {
+  if (
+    pathname === '/' ||
+    pathname === '/index.html' ||
+    pathname === '/robots.txt' ||
+    pathname === '/sitemap.xml'
+  ) {
     return true;
   }
   if (pathname.startsWith('/api/') || pathname === '/config') {
@@ -123,13 +135,46 @@ function shouldBypassSiteGate(pathname: string): boolean {
   if (pathname === '/auth/unlock' || pathname === '/auth/logout' || pathname === '/auth/status') {
     return true;
   }
-  if (pathname.startsWith('/assets/')) {
+  if (
+    pathname.startsWith('/assets/') ||
+    pathname.startsWith('/locales/') ||
+    pathname.startsWith('/brand/')
+  ) {
     return true;
   }
   if (pathname === '/favicon.ico' || pathname.endsWith('.map')) {
     return true;
   }
   return false;
+}
+
+function buildPublicConfig(env: Env): PublicAppConfig {
+  const emailDomain = env.EMAIL_DOMAIN ? env.EMAIL_DOMAIN.split(',').map((d) => d.trim()) : [];
+  const turnstileEnabled = isTurnstileEnabled(env);
+  const openApiEnabled = isOpenApiEnabled(env);
+  const sendChannel = getConfiguredSendChannel(env);
+  const enabledSenders = sendChannel ? [sendChannel] : [];
+
+  return {
+    emailDomain,
+    turnstileKey: env.TURNSTILE_KEY,
+    turnstileEnabled,
+    cookiesSecret: '',
+    authEnabled: authReady(env),
+    apiDailyLimit: positive(env.API_DAILY_LIMIT, 1000),
+    mailboxDailyLimit: positive(env.MAILBOX_DAILY_LIMIT, 20),
+    maxActiveMailboxes: positive(env.MAX_ACTIVE_MAILBOXES, DEFAULT_MAX_ACTIVE_MAILBOXES),
+    maxApiKeys: 3,
+    setupRequired: !env.MAILBOX_TOKEN_SECRET,
+    upgradeNotice: 'signed-mailbox-tokens-v2',
+    sitePasswordEnabled: Boolean(env.PASSWORD),
+    apiRateLimitPerMinute: positive(env.API_RATE_LIMIT_PER_MINUTE, 30),
+    openApiEnabled,
+    showAff: env.SHOW_AFF === 'true',
+    enabledSenders,
+    sendChannel: sendChannel || '',
+    senderEmail: sendChannel ? env.SENDER_EMAIL : '',
+  };
 }
 
 // fix: 增强请求体验证逻辑。
@@ -420,34 +465,7 @@ api.post('/login', async c => {
 
 // 前端配置接口
 app.get('/config', (c) => {
-  // feat: 将 emailDomain 拆分为数组以支持多域名
-  const emailDomain = c.env.EMAIL_DOMAIN ? c.env.EMAIL_DOMAIN.split(',').map(d => d.trim()) : [];
-  const turnstileEnabled = isTurnstileEnabled(c.env);
-  const openApiEnabled = isOpenApiEnabled(c.env);
-
-  const sendChannel = getConfiguredSendChannel(c.env);
-  const enabledSenders = sendChannel ? [sendChannel] : [];
-
-  return c.json({
-    emailDomain: emailDomain, // 返回域名数组
-    turnstileKey: c.env.TURNSTILE_KEY,
-    turnstileEnabled,
-    cookiesSecret: '',
-    authEnabled: authReady(c.env),
-    apiDailyLimit: positive(c.env.API_DAILY_LIMIT, 1000),
-    mailboxDailyLimit: positive(c.env.MAILBOX_DAILY_LIMIT, 20),
-    maxActiveMailboxes: positive(c.env.MAX_ACTIVE_MAILBOXES, DEFAULT_MAX_ACTIVE_MAILBOXES),
-    maxApiKeys: 3,
-    setupRequired: !c.env.MAILBOX_TOKEN_SECRET,
-    upgradeNotice: 'signed-mailbox-tokens-v2',
-    sitePasswordEnabled: Boolean(c.env.PASSWORD),
-    apiRateLimitPerMinute: positive(c.env.API_RATE_LIMIT_PER_MINUTE, 30),
-    openApiEnabled,
-    showAff: c.env.SHOW_AFF === 'true',
-    enabledSenders,
-    sendChannel: sendChannel || '',
-    senderEmail: sendChannel ? c.env.SENDER_EMAIL : '',
-  });
+  return c.json(buildPublicConfig(c.env));
 });
 
 // 站点统计数据接口（公开）
@@ -590,6 +608,25 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    // Canonical protocol / host / trailing-slash / index.html redirects for GET & HEAD requests.
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const redirectUrl = getCanonicalRedirectUrl(request.url, env.BETTER_AUTH_URL);
+      if (redirectUrl) {
+        return Response.redirect(redirectUrl, 301);
+      }
+    }
+
+    if (url.pathname === '/robots.txt') {
+      return createRobotsResponse(request.url, env.BETTER_AUTH_URL, Boolean(env.PASSWORD));
+    }
+
+    if (url.pathname === '/sitemap.xml') {
+      if (env.PASSWORD) {
+        return new Response('Not Found', { status: 404 });
+      }
+      return createSitemapResponse(request.url, env.BETTER_AUTH_URL);
+    }
+
     if (!shouldBypassSiteGate(url.pathname) && !isSiteUnlocked(request, env)) {
       return new Response(JSON.stringify({ message: 'Site is locked' }), {
         status: 401,
@@ -604,17 +641,45 @@ export default {
       return app.fetch(request, env, ctx);
     }
 
-    // 静态资源请求
-    const response = await env.ASSETS.fetch(request);
+    // Direct static asset requests (e.g., /favicon.ico, /assets/*, /locales/*, images).
+    const isDirectStaticAsset =
+      url.pathname.startsWith('/assets/') ||
+      url.pathname.startsWith('/locales/') ||
+      url.pathname.startsWith('/brand/') ||
+      /\.[a-z0-9]{2,6}$/i.test(url.pathname);
 
-    // SPA 路由回退：如果静态资源返回 404，则返回 index.html
-    // 这样可以支持直接访问 /api-docs 等前端路由
-    if (response.status === 404) {
-      const indexRequest = new Request(new URL('/', request.url).toString(), request);
-      return env.ASSETS.fetch(indexRequest);
+    if (isDirectStaticAsset && env.ASSETS) {
+      return env.ASSETS.fetch(request);
     }
 
-    return response;
+    // Load the built SPA shell HTML from ASSETS and inject route-specific SEO metadata & SSR fallback.
+    let templateHtml = '';
+    if (env.ASSETS) {
+      const indexRequest = new Request(new URL('/', request.url).toString(), {
+        method: 'GET',
+        headers: { Accept: 'text/html' },
+      });
+      const assetResponse = await env.ASSETS.fetch(indexRequest);
+      if (assetResponse.ok) {
+        templateHtml = await assetResponse.text();
+      }
+    }
+
+    const htmlResponse = createSeoHtmlResponse(
+      templateHtml,
+      request.url,
+      env.BETTER_AUTH_URL,
+      buildPublicConfig(env),
+    );
+
+    if (request.method === 'HEAD') {
+      return new Response(null, {
+        status: htmlResponse.status,
+        headers: htmlResponse.headers,
+      });
+    }
+
+    return htmlResponse;
   },
 
   // 定时任务 (清理过期邮件)

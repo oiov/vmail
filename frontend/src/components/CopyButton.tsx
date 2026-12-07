@@ -9,9 +9,10 @@ import CopyIcon from './icons/CopyIcon.tsx';
 interface CopyButtonProps {
   text: string;
   className?: string; // 允许传入 className
+  onCopy?: () => void;
 }
 
-export function CopyButton({ text, className }: CopyButtonProps) {
+export function CopyButton({ text, className, onCopy }: CopyButtonProps) {
   const [isCopied, setIsCopied] = useState(false);
   const { t } = useTranslation(); // feat: 引入 i18n
 
@@ -20,6 +21,7 @@ export function CopyButton({ text, className }: CopyButtonProps) {
       // 尝试使用 Clipboard API 复制文本
       await navigator.clipboard.writeText(text);
       setIsCopied(true);
+      onCopy?.();
       toast.success(t('Copied to clipboard')); // feat: 使用全局 toast 提示
     } catch (err) {
       console.error('复制文本失败: ', err);

@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { useConfig } from "../hooks/useConfig";
 import { CopyButton } from "../components/CopyButton";
 import { LoginDialog, useAccount, accountRequest } from "../components/Account";
+import { trackEvent } from "../lib/analytics";
 type Key = {
   id: string;
   name: string;
@@ -42,6 +43,7 @@ export function ApiKeys() {
       });
       setSecret(result.key);
       setName("");
+      trackEvent("api_key_created");
       await client.invalidateQueries({ queryKey: ["api-keys"] });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Request failed");

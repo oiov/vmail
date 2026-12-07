@@ -315,6 +315,7 @@
 .home-inbox .mail-empty-state{flex:1}
 .home-inbox .mail-message-row{flex:0 0 auto}
 .public-app:has(.home-workspace)>.public-footer{margin-top:0;margin-bottom:0;padding-top:32px;padding-bottom:32px;flex-shrink:0}
+.home-seo-section{flex-shrink:0}
 @media(min-width:768px){
 .home-workspace{display:grid;grid-template-columns:350px minmax(0,1fr);grid-template-rows:minmax(min-content,1fr) auto;column-gap:24px;row-gap:16px;align-items:stretch;margin:100px 40px 0}
 .home-sidebar{grid-column:1;grid-row:1;align-self:stretch}

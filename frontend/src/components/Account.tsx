@@ -51,9 +51,21 @@ export function LoginDialog({
   const [busy, setBusy] = useState(""),
     [error, setError] = useState("");
   useEffect(() => {
-    if (open) dialog.current?.showModal();
-    else dialog.current?.close();
+    if (!open) return;
+    const node = dialog.current;
+    if (node && !node.open) {
+      node.showModal();
+    }
+    return () => {
+      if (node?.open) {
+        node.close();
+      }
+    };
   }, [open]);
+
+  if (!open) {
+    return null;
+  }
   const signIn = async (provider: "github" | "google") => {
     setBusy(provider);
     setError("");
