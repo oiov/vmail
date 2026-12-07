@@ -4,8 +4,8 @@ See [CHANGELOG](CHANGELOG.md) for release notes.
 
 <div align="center">
   <h1>𝐕𝐌𝐀𝐈𝐋.𝐃𝐄𝐕</h1>
-  <p><a href="https://discord.gg/d68kWCBDEs">Discord</a> · English | <a href="/README.md">简体中文</a></p>
-  <p>Temporary email service build with email worker.</p>
+  <p><a href="https://vmail.dev/">Live Demo</a> · <a href="https://vmail.dev/api-docs">API Docs</a> · <a href="https://vmail.dev/cloudflare-temp-email">Self-Host Guide</a> · <a href="https://discord.gg/d68kWCBDEs">Discord</a> · English | <a href="/README.md">简体中文</a></p>
+  <p>Open-source temporary email service built on Cloudflare Email Workers &amp; D1, with 24-hour password recovery, send &amp; receive, custom domains, and a free REST API.</p>
   </div>
 
 ## Dashboard preview

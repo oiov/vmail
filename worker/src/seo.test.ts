@@ -67,6 +67,10 @@ test("sitemap.xml returns valid XML with locales, hreflang, and feature pages", 
     xml,
     /<loc>https:\/\/vmail\.dev\/cloudflare-temp-email<\/loc>/,
   );
+  assert.match(
+    xml,
+    /<loc>https:\/\/vmail\.dev\/custom-domain-temp-email<\/loc>/,
+  );
   assert.match(xml, /<loc>https:\/\/vmail\.dev\/api-docs<\/loc>/);
   assert.match(xml, /hreflang="x-default"/);
   assert.match(xml, /hreflang="ja"/);
@@ -134,6 +138,15 @@ test("edge HTML rendering injects localized metadata, JSON-LD, and SSR fallback"
   const featureHtml = await featureRes.text();
   assert.match(featureHtml, /Open-Source Cloudflare Temp Email/);
   assert.match(featureHtml, /BreadcrumbList/);
+
+  const customDomainRes = createSeoHtmlResponse(
+    SAMPLE_TEMPLATE,
+    "https://vmail.dev/custom-domain-temp-email",
+    "https://vmail.dev",
+  );
+  assert.equal(customDomainRes.status, 200);
+  const customDomainHtml = await customDomainRes.text();
+  assert.match(customDomainHtml, /Temp Mail with Your Own Custom Domain/);
 });
 
 test("private routes are noindex and unknown routes return real 404", async () => {

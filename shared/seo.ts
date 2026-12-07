@@ -46,7 +46,8 @@ export type FeatureLandingSlug =
   | "temporary-email-with-password"
   | "cloudflare-temp-email"
   | "send-temporary-email"
-  | "email-testing-for-qa";
+  | "email-testing-for-qa"
+  | "custom-domain-temp-email";
 
 export type FeatureLandingConfig = {
   slug: FeatureLandingSlug;
@@ -104,7 +105,7 @@ export const SEO_LOCALES: readonly SeoLocaleConfig[] = [
     nativeName: "English",
     title: "Vmail — Free Temporary Email with Password, Send & REST API",
     description:
-      "Create a free temporary email in one click. 24-hour disposable inbox with signed password recovery, send & receive support, and open REST API on Cloudflare Workers.",
+      "Free temporary email in one click: 24h inbox with password recovery, send & receive support, and open REST API on Cloudflare Workers.",
     h1: "Virtual Temporary Email",
     summary:
       "Vmail is a privacy-first, open-source temporary email service running 100% on Cloudflare Workers and D1. Generate a disposable address instantly, recover it for 24 hours with a signed password, send replies, or automate email testing with the free REST API.",
@@ -237,7 +238,7 @@ export const SEO_LOCALES: readonly SeoLocaleConfig[] = [
     nativeName: "Português",
     title: "Vmail — Email Temporário Grátis com Senha, Envio e API REST",
     description:
-      "Crie um email temporário grátis em 1 clique sem cadastro. Caixa descartável válida por 24 horas com recuperação por senha, envio de emails e API REST aberta no Cloudflare.",
+      "Crie um email temporário grátis sem cadastro: caixa de 24h com recuperação por senha, envio de emails e API REST no Cloudflare.",
     h1: "Email Temporário Virtual Grátis",
     summary:
       "O Vmail é um serviço gratuito e open-source de email temporário rodando 100% no Cloudflare Workers. Gere um endereço descartável na hora, proteja sua privacidade contra spam, recupere a caixa por 24 horas com senha ou automatize testes via API REST.",
@@ -299,9 +300,9 @@ export const SEO_LOCALES: readonly SeoLocaleConfig[] = [
     htmlLang: "fr",
     hreflang: "fr",
     nativeName: "Français",
-    title: "Vmail — Email Temporaire Gratuit avec Mot de Passe, Envoi et API",
+    title: "Vmail — Email Temporaire Gratuit (Mot de Passe & API)",
     description:
-      "Créez une adresse mail temporaire gratuite en un clic sans inscription. Boîte jetable valable 24h avec récupération par mot de passe, envoi d'emails et API REST sur Cloudflare.",
+      "Créez une adresse mail temporaire gratuite sans inscription : boîte jetable 24h avec mot de passe, envoi d'emails et API REST.",
     h1: "Email Temporaire Gratuit et Sécurisé",
     summary:
       "Vmail est un service d'adresse mail temporaire open-source hébergé à 100 % sur Cloudflare Workers. Protégez votre boîte personnelle contre le spam, récupérez votre boîte jetable pendant 24 heures par mot de passe et utilisez notre API REST gratuite.",
@@ -363,9 +364,9 @@ export const SEO_LOCALES: readonly SeoLocaleConfig[] = [
     htmlLang: "es",
     hreflang: "es",
     nativeName: "Español",
-    title: "Vmail — Correo Temporal Gratis con Contraseña, Envío y API REST",
+    title: "Vmail — Correo Temporal Gratis con Contraseña y API",
     description:
-      "Crea un correo temporal gratis en un clic sin registro. Bandeja desechable de 24 horas con recuperación por contraseña, envío de correos y API REST en Cloudflare Workers.",
+      "Crea un correo temporal gratis sin registro: bandeja de 24 horas con recuperación por contraseña, envío de emails y API REST.",
     h1: "Correo Temporal Virtual Gratis",
     summary:
       "Vmail es un servicio gratuito y de código abierto de correo temporal ejecutado al 100 % en Cloudflare Workers. Genera una dirección desechable al instante, protege tu privacidad, recupera tu bandeja durante 24 horas con contraseña o automatiza pruebas con la API REST.",
@@ -427,9 +428,9 @@ export const SEO_LOCALES: readonly SeoLocaleConfig[] = [
     htmlLang: "de",
     hreflang: "de",
     nativeName: "Deutsch",
-    title: "Vmail — Kostenlose Temporäre E-Mail mit Passwort, Versand & REST API",
+    title: "Vmail — Kostenlose Temporäre E-Mail mit Passwort & API",
     description:
-      "Erstelle sofort eine kostenlose Wegwerf-E-Mail ohne Registrierung. 24h gültiges Postfach mit Passwort-Wiederherstellung, E-Mail-Versand und Open-Source REST API auf Cloudflare.",
+      "Kostenlose Wegwerf-E-Mail ohne Registrierung: 24h Postfach mit Passwort-Wiederherstellung, Versand und Open-Source REST API.",
     h1: "Kostenlose Temporäre E-Mail",
     summary:
       "Vmail ist ein Open-Source-Dienst für temporäre E-Mail-Adressen auf Cloudflare Workers. Schütze deine Privatsphäre vor Spam, stelle dein Wegwerf-Postfach 24 Stunden lang per Passwort wieder her oder automatisiere E-Mail-Tests über die REST API.",
@@ -668,9 +669,9 @@ export const SEO_LOCALES: readonly SeoLocaleConfig[] = [
     htmlLang: "it",
     hreflang: "it",
     nativeName: "Italiano",
-    title: "Vmail — Email Temporanea Gratis con Password, Invio e API REST",
+    title: "Vmail — Email Temporanea Gratis con Password e API",
     description:
-      "Crea subito un'email temporanea gratuita senza registrazione. Casella usa e getta valida 24 ore con recupero tramite password, invio email e API REST su Cloudflare.",
+      "Crea un'email temporanea gratis senza registrazione: casella usa e getta 24h con recupero password, invio email e API REST.",
     h1: "Email Temporanea Virtuale Gratis",
     summary:
       "Vmail è un servizio open-source di email temporanea basato su Cloudflare Workers. Genera un indirizzo usa e getta in un clic, recupera la casella per 24 ore con password e automatizza i test via API REST.",
@@ -722,9 +723,9 @@ export const SEO_LOCALES: readonly SeoLocaleConfig[] = [
     htmlLang: "tr",
     hreflang: "tr",
     nativeName: "Türkçe",
-    title: "Vmail — Ücretsiz Geçici E-posta (Şifre Kurtarma, Gönderim ve REST API)",
+    title: "Vmail — Ücretsiz Geçici E-posta (Şifre, Gönderim, API)",
     description:
-      "Kayıt olmadan tek tıkla ücretsiz geçici e-posta oluşturun. 24 saat geçerli tek kullanımlık gelen kutusu, şifreyle kurtarma, e-posta gönderimi ve Cloudflare REST API.",
+      "Kayıt olmadan ücretsiz geçici e-posta oluşturun: 24 saatlik gelen kutusu, şifreyle kurtarma, e-posta gönderimi ve REST API.",
     h1: "Ücretsiz Geçici E-posta",
     summary:
       "Vmail, Cloudflare Workers üzerinde çalışan açık kaynaklı ve ücretsiz bir geçici e-posta servisidir. Anında tek kullanımlık adres oluşturun, 24 saat boyunca şifreyle geri dönün veya REST API ile testleri otomatikleştirin.",
@@ -776,9 +777,9 @@ export const SEO_LOCALES: readonly SeoLocaleConfig[] = [
     htmlLang: "ru",
     hreflang: "ru",
     nativeName: "Русский",
-    title: "Vmail — Бесплатная Временная Почта с Паролем, Отправкой и REST API",
+    title: "Vmail — Бесплатная Временная Почта с Паролем и API",
     description:
-      "Создайте бесплатную временную почту в один клик без регистрации. Одноразовый ящик на 24 часа с восстановлением по паролю, отправкой писем и открытым REST API на Cloudflare.",
+      "Создайте временную почту без регистрации: ящик на 24 часа с восстановлением по паролю, отправкой писем и открытым REST API.",
     h1: "Бесплатная Временная Почта",
     summary:
       "Vmail — сервис временной электронной почты с открытым исходным кодом на Cloudflare Workers. Создавайте одноразовые адреса мгновенно, восстанавливайте ящик по паролю в течение 24 часов и используйте бесплатный REST API.",
@@ -830,9 +831,9 @@ export const SEO_LOCALES: readonly SeoLocaleConfig[] = [
     htmlLang: "hi",
     hreflang: "hi",
     nativeName: "हिन्दी",
-    title: "Vmail — फ्री टेम्परेरी ईमेल (पासवर्ड रिकवरी, भेजने और REST API के साथ)",
+    title: "Vmail — फ्री टेम्परेरी ईमेल (पासवर्ड रिकवरी और API)",
     description:
-      "बिना साइन-अप के एक क्लिक में फ्री टेम्परेरी ईमेल बनाएं। 24 घंटे का डिस्पोजेबल इनबॉक्स, पासवर्ड रिकवरी, ईमेल भेजने की सुविधा और Cloudflare Workers पर ओपन REST API।",
+      "बिना साइन-अप फ्री टेम्परेरी ईमेल बनाएं: 24 घंटे का इनबॉक्स, पासवर्ड रिकवरी, ईमेल भेजने की सुविधा और Cloudflare पर REST API।",
     h1: "फ्री वर्चुअल टेम्परेरी ईमेल",
     summary:
       "Vmail एक ओपन-सोर्स टेम्परेरी ईमेल सेवा है जो पूरी तरह Cloudflare Workers पर चलती है। तुरंत डिस्पोजेबल ईमेल बनाएं, स्पैम से बचें, पासवर्ड से 24 घंटे तक इनबॉक्स रिकवर करें या REST API से ऑटोमेशन करें।",
@@ -883,9 +884,9 @@ export const FEATURE_LANDINGS: readonly FeatureLandingConfig[] = [
   {
     slug: "temporary-email-with-password",
     path: "/temporary-email-with-password",
-    title: "Temporary Email with Password — 24h Recoverable Inbox | Vmail",
+    title: "Temporary Email with Password — 24h Inbox | Vmail",
     description:
-      "Need a temporary email you can reopen later? Vmail generates a signed recovery password for every disposable mailbox so you can log back in for 24 hours and reset validity.",
+      "Reopen your temporary email across devices. Vmail issues a signed recovery password for every 24-hour disposable inbox with one-click reset.",
     h1: "Temporary Email with Password Recovery",
     eyebrow: "Recoverable Disposable Inbox",
     lead: "Most disposable email sites lock you out the moment you close a tab. Vmail gives your temporary address a cryptographically signed recovery password so you can return to the same inbox across browsers or devices for 24 hours.",
@@ -965,9 +966,9 @@ export const FEATURE_LANDINGS: readonly FeatureLandingConfig[] = [
   {
     slug: "cloudflare-temp-email",
     path: "/cloudflare-temp-email",
-    title: "Cloudflare Temp Email — Open-Source Workers & D1 Mail Server | Vmail",
+    title: "Cloudflare Temp Email — Open-Source Workers & D1 | Vmail",
     description:
-      "Deploy your own temporary email service on Cloudflare Workers, Email Routing, and D1. Vmail is open source (1,500+ GitHub stars) with multi-domain support, REST API, and web UI.",
+      "Deploy an open-source temporary email service on Cloudflare Workers, Email Routing, and D1 with multi-domain support, REST API, and web UI.",
     h1: "Open-Source Cloudflare Temp Email",
     eyebrow: "Cloudflare Workers + Email Routing + D1",
     lead: "Run a fast, zero-VPS disposable email service on your own custom domain using Cloudflare Email Routing, Workers, Durable Objects, and D1 SQLite. Use vmail.dev hosted or self-host the open-source codebase in minutes.",
@@ -1059,9 +1060,9 @@ pnpm run deploy`,
   {
     slug: "send-temporary-email",
     path: "/send-temporary-email",
-    title: "Temporary Email Send and Receive — Disposable Two-Way Mail | Vmail",
+    title: "Send & Receive Temporary Email — Two-Way Inbox | Vmail",
     description:
-      "Send and receive emails with a temporary address on Vmail. Reply-To automatically routes responses back to your 24-hour disposable inbox with built-in anti-abuse quotas.",
+      "Send and receive emails with a temporary address on Vmail. Reply-To routes responses back to your 24h disposable inbox with anti-abuse quotas.",
     h1: "Send and Receive Temporary Email",
     eyebrow: "Two-Way Disposable Messaging",
     lead: "Need to reply to a message or initiate a conversation without exposing your real inbox? Vmail lets signed-in users send outbound emails from an active temporary mailbox while routing all replies right back to that disposable inbox.",
@@ -1143,7 +1144,7 @@ pnpm run deploy`,
     path: "/email-testing-for-qa",
     title: "Temp Mail API for QA & Playwright Email Testing | Vmail",
     description:
-      "Automate signup, OTP, and magic-link email tests in Playwright, Cypress, and CI with Vmail's free REST API. Create isolated disposable mailboxes and fetch messages in JSON.",
+      "Automate signup, OTP, and magic-link email tests in Playwright, Cypress, and CI with Vmail's free REST API and JSON message endpoints.",
     h1: "Automated Email Testing with Temp Mail API",
     eyebrow: "Developer & QA Automation",
     lead: "Stop sharing a single staging inbox across parallel CI runs. Use Vmail's RESTful v1 API to spin up an isolated temporary mailbox per test case, extract OTP codes or verification links in JSON, and let expired data clean itself up.",
@@ -1249,6 +1250,102 @@ const otp = message.text?.match(/\\b\\d{6}\\b/)?.[0];`,
       },
     ],
   },
+  {
+    slug: "custom-domain-temp-email",
+    path: "/custom-domain-temp-email",
+    title: "Temp Mail with Custom Domain on Cloudflare | Vmail",
+    description:
+      "Run temporary email on your own custom domain with Vmail and Cloudflare Email Routing. Configure multiple domains, private quotas, and REST API.",
+    h1: "Temp Mail with Your Own Custom Domain",
+    eyebrow: "Custom Domain & Multi-Domain Support",
+    lead: "Public disposable email domains are frequently blocked by signup forms or unsuitable for internal staging. With Vmail's open-source Cloudflare Workers deployment, you can attach one or many custom domains in minutes and keep full control over deliverability and access.",
+    ctaLabel: "Read Cloudflare deploy guide",
+    ctaHref: "/cloudflare-temp-email",
+    secondaryCtaLabel: "Try hosted Vmail",
+    secondaryCtaHref: "/",
+    highlights: [
+      {
+        title: "Multiple Domains in One Config",
+        description:
+          "Set EMAIL_DOMAIN to a comma-separated list of Cloudflare-managed domains so both the web UI and REST API support instant domain switching.",
+      },
+      {
+        title: "Zero Mail Server Maintenance",
+        description:
+          "Cloudflare Email Routing forwards catch-all addresses on your custom domain straight into the Vmail Worker email() handler.",
+      },
+      {
+        title: "Private Team & Staging Mode",
+        description:
+          "Optional site password protection and OAuth-gated API keys let engineering teams keep custom-domain inboxes strictly internal.",
+      },
+      {
+        title: "Full REST API on Your Domain",
+        description:
+          "Pass the domain parameter in POST /api/v1/mailboxes to allocate custom-domain addresses for automated QA and verification workflows.",
+      },
+    ],
+    stepsTitle: "How to connect a custom domain to Vmail",
+    steps: [
+      "Add your domain to Cloudflare DNS and enable Cloudflare Email Routing.",
+      "Deploy Vmail from the open-source GitHub repository and set EMAIL_DOMAIN to your custom domain (or comma-separated domains).",
+      "Configure a Catch-All Email Routing rule on your custom domain pointing to the deployed Vmail Worker.",
+      "Create mailboxes from the web interface or call POST /api/v1/mailboxes with your custom domain name.",
+    ],
+    comparisonTitle: "Custom-domain Vmail vs. public disposable domains",
+    comparisonRows: [
+      {
+        capability: "Domain blocklist risk",
+        vmail: "Low — uses your own dedicated domain",
+        typical: "High — shared public domains get blocked",
+      },
+      {
+        capability: "Multi-domain support",
+        vmail: "Unlimited via EMAIL_DOMAIN config",
+        typical: "Fixed pool or paid tier",
+      },
+      {
+        capability: "Data ownership & privacy",
+        vmail: "Stored in your own Cloudflare D1 database",
+        typical: "Stored on third-party servers",
+      },
+      {
+        capability: "Infrastructure cost",
+        vmail: "Runs on Cloudflare Workers free/low-cost tier",
+        typical: "Monthly SaaS subscription per domain",
+      },
+    ],
+    codeBlock: {
+      title: "Configure multiple custom domains in .env / Worker vars",
+      language: "bash",
+      code: `# Point Cloudflare Email Routing catch-all for each domain to the vmail Worker
+EMAIL_DOMAIN="mail.yourdomain.com,qa.yourdomain.com"
+BETTER_AUTH_URL="https://mail.yourdomain.com"
+
+# Allocate a mailbox on a specific custom domain via REST API
+curl -X POST "https://mail.yourdomain.com/api/v1/mailboxes" \\
+  -H "Authorization: Bearer YOUR_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"domain":"qa.yourdomain.com","expiresIn":3600}'`,
+    },
+    faqs: [
+      {
+        question: "Can I use a custom domain directly on hosted vmail.dev?",
+        answer:
+          "Hosted vmail.dev serves its built-in domains (vmail.dev and wemails.top). To use your own custom domain, self-host the open-source Vmail Worker on your Cloudflare account so you control DNS, Email Routing, and D1 storage.",
+      },
+      {
+        question: "Does Vmail support multiple custom domains at the same time?",
+        answer:
+          "Yes. Provide a comma-separated list in EMAIL_DOMAIN and configure Catch-All Email Routing on each domain to forward to the same Vmail Worker.",
+      },
+      {
+        question: "Can I restrict my custom-domain temp mail instance to my team?",
+        answer:
+          "Yes. Set the optional PASSWORD environment variable to gate the web UI, or require OAuth sign-in for API keys and outbound sending.",
+      },
+    ],
+  },
 ];
 
 export const STATIC_PAGES: Record<
@@ -1284,7 +1381,7 @@ export const STATIC_PAGES: Record<
 export const API_DOCS_META = {
   title: "Temp Mail API Documentation — Vmail REST API v1",
   description:
-    "Official Vmail REST API v1 documentation. Create temporary mailboxes, list messages with cursor pagination, read full email bodies, and automate QA testing for free.",
+    "Official Vmail REST API v1 docs. Create disposable mailboxes, list messages with cursor pagination, read full email bodies, and automate QA tests.",
   h1: "Vmail Temp Mail REST API Documentation",
   summary:
     "Create disposable mailboxes, list incoming emails with cursor pagination, read full HTML/text bodies, and delete messages through Vmail's free REST API v1.",

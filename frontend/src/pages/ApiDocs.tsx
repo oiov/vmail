@@ -26,6 +26,20 @@ export function ApiDocs() {
   body: JSON.stringify({ expiresIn: 3600 }),
 });
 const { data: mailbox } = await res.json();`;
+  const pythonSample = `import os, requests
+
+headers = {"Authorization": f"Bearer {os.environ['VMAIL_API_KEY']}"}
+mailbox = requests.post(
+    "${window.location.origin}/api/v1/mailboxes",
+    headers=headers,
+    json={"expiresIn": 3600},
+    timeout=15,
+).json()["data"]
+messages = requests.get(
+    f"${window.location.origin}/api/v1/mailboxes/{mailbox['id']}/messages",
+    headers=headers,
+    timeout=15,
+).json()["data"]`;
   const endpoints = [
     [
       "POST",
@@ -57,7 +71,7 @@ const { data: mailbox } = await res.json();`;
     <main className="public-docs mx-auto w-full max-w-5xl px-5 pb-20 pt-28 text-white md:px-10">
       <div className="mb-10">
         <h1 className="text-4xl font-semibold">
-          {zh ? "API 文档" : "API documentation"}
+          {zh ? "Vmail 临时邮箱 REST API 文档" : API_DOCS_META.h1}
         </h1>
         <p className="my-4 text-zinc-400">
           {zh
@@ -134,6 +148,22 @@ const { data: mailbox } = await res.json();`;
             <code>{nodeSample}</code>
           </pre>
         </div>
+        <div className="relative rounded-xl border border-zinc-700 bg-black/30 p-5">
+          <div className="mb-2 text-xs font-medium text-zinc-400">
+            Python (requests)
+          </div>
+          <div className="absolute right-3 top-3">
+            <CopyButton
+              text={pythonSample}
+              onCopy={() =>
+                trackEvent("api_docs_copy_code", { lang: "python" })
+              }
+            />
+          </div>
+          <pre className="overflow-x-auto pr-7 text-xs leading-7 text-cyan-100">
+            <code>{pythonSample}</code>
+          </pre>
+        </div>
         <div className="overflow-x-auto rounded-xl border border-zinc-700">
           <table className="w-full text-left text-sm">
             <thead className="bg-zinc-800 text-zinc-400">
@@ -193,6 +223,9 @@ const { data: mailbox } = await res.json();`;
           </Link>
           <Link to="/cloudflare-temp-email" className="hover:underline">
             Self-host Vmail on Cloudflare Workers →
+          </Link>
+          <Link to="/custom-domain-temp-email" className="hover:underline">
+            Temp Mail with Custom Domain →
           </Link>
         </div>
       </section>

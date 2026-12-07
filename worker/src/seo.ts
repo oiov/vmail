@@ -193,7 +193,7 @@ export function buildSsrFallbackHtml(page: PublicPageMeta): string {
   }
 
   const sections: string[] = [
-    `<header><nav aria-label="Primary"><a href="/">Vmail</a> <a href="/api-docs">API Docs</a> <a href="/temporary-email-with-password">Password Recovery</a> <a href="/cloudflare-temp-email">Cloudflare Self-Host</a> <a href="/send-temporary-email">Send Temp Email</a> <a href="/email-testing-for-qa">QA API Testing</a></nav></header>`,
+    `<header><nav aria-label="Primary"><a href="/">Vmail</a> <a href="/api-docs">API Docs</a> <a href="/temporary-email-with-password">Password Recovery</a> <a href="/cloudflare-temp-email">Cloudflare Self-Host</a> <a href="/send-temporary-email">Send Temp Email</a> <a href="/email-testing-for-qa">QA API Testing</a> <a href="/custom-domain-temp-email">Custom Domain</a></nav></header>`,
     `<main>`,
     `<h1>${escapeHtml(page.h1)}</h1>`,
     `<p>${escapeHtml(page.summary)}</p>`,
@@ -203,7 +203,7 @@ export function buildSsrFallbackHtml(page: PublicPageMeta): string {
     const highlights = page.locale.highlights
       .map(
         (item) =>
-          `<li><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.description)}</p>${item.href ? `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a>` : ""}</li>`,
+          `<li><h2>${item.href ? `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a>` : escapeHtml(item.title)}</h2><p>${escapeHtml(item.description)}</p></li>`,
       )
       .join("");
     const steps = page.locale.steps

@@ -45,6 +45,7 @@ describe("Worker edge SEO endpoints and status codes", () => {
     expect(body).toContain("/es");
     expect(body).toContain("/temporary-email-with-password");
     expect(body).toContain("/cloudflare-temp-email");
+    expect(body).toContain("/custom-domain-temp-email");
   });
 
   it("returns 301 canonical redirects for http and www when BETTER_AUTH_URL is https", async () => {
