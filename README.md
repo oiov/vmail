@@ -1,7 +1,3 @@
-> **v3.2.2 升级必读：[升级指南](docs/UPGRADE.md)**。旧匿名 API Key、旧邮箱密码及分页协议发生变化。部署前运行 pnpm setup:check，配置邮箱签名密钥、OAuth 和首个管理员。
-版本变更见 [CHANGELOG](CHANGELOG.md)。
-
-
 <div align="center">
   <a href="https://trendshift.io/repositories/8681" target="_blank"><img src="https://trendshift.io/api/badge/repositories/8681" alt="yesmore%2Fvmail | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
   <h1>𝐕𝐌𝐀𝐈𝐋.𝐃𝐄𝐕</h1>
@@ -58,6 +54,7 @@ Vmail 是一个业余时间维护的开源项目。如果你愿意支持这个�
 | 支持方 | 说明 |
 |--------|------|
 | [<img src="https://github.com/user-attachments/assets/b338bfca-71ed-447a-bde5-18e5677cb8dc" alt="nbility" width="220" />](https://nbility.ai/auth/register?aff=Dptp&utm_source=github&utm_campaign=horizon) |  Nbility AI Gateway：满血、稳定、不掺水，以更低成本使用全球 AI 大模型，兼容协议支持 GPT、Claude、Gemini、Grok 等领先模型，通过[此专属链接](https://nbility.ai/auth/register?aff=Dptp&utm_source=github&utm_campaign=horizon)注册即可开始使用。 |
+| [<img src="https://github.com/unrealm-ai/kikoteam/raw/main/web/public/brand/mark.svg" alt="kikoteam" width="50" />](https://github.com/unrealm-ai/kikoteam) | [KikoTeam](https://github.com/unrealm-ai/kikoteam) - 开源自托管的企业级 AI 员工平台，云端沙箱harness执行，主动推进长周期任务，一键接入企业ERP, CRM,IM等系统。|
 | [<img src="https://github.com/user-attachments/assets/9d87fe27-bd19-4956-bb0f-9ab446ebcd8e" alt="CCMaxAI" width="50"/>](https://shop.ccmax.dev&utm_source=github&utm_campaign=horizon) | [CCMax AI 订阅小铺](https://arcmd.wl.do&utm_source=github&utm_campaign=horizon)，主营ChatGPT、Claude、Gemini、Grok、Muse各类订阅号、成品号 |
 
 ## 👋 自部署教程
